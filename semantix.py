@@ -34,7 +34,7 @@ def api():
     if similarity >= 1:
         return jsonify({
             "message": "You won !",
-            "similarity": similarity,
+            "similarity": round(similarity * 100),
             "word": word,
         })
     else:
@@ -42,7 +42,7 @@ def api():
         print(similarity * 100)
         return jsonify({
             "message": "You are close by :",
-            "similarity": similarity * 100,
+            "similarity": round(similarity * 100),
             "word": word,
         })
 #    given_word = input("What is my secret word ?")
