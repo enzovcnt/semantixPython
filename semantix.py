@@ -1,10 +1,8 @@
-from http.client import responses
-
 import spacy
-from flask import Flask, render_template, jsonify, request, session
+from flask import Flask, render_template, jsonify, request
 
 app = Flask(__name__)
-
+llm = spacy.load("en_core_web_lg")
 @app.route("/")
 def index():
 
@@ -12,7 +10,7 @@ def index():
 
 @app.route("/api/semantix/", methods=['GET', 'POST'])
 def api():
-    llm = spacy.load("en_core_web_lg")
+
 
     secret_word = "car"
 
@@ -21,12 +19,17 @@ def api():
     data = request.get_json()
     word = data.get("word")
 
+    if not word:
+        return jsonify({
+            "status": "error",
+            "message": "Please enter a word"
+        })
+
     if word == secret_word:
         similarity = 1
     else:
         tokenized_word = llm(word)
         similarity = tokenized_word.similarity(tokenized_secret_word)
-
 
     if similarity >= 1:
         return jsonify({
