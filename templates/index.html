@@ -10,11 +10,16 @@
 <p class="putWord" id="displayWord"></p>
 <p class="helper"></p>
 <p class="percent"></p>
+
 <form class="wordForm">
   <label for="word">Mot</label><br>
   <input type="text" id="word" name="enterWord" class="setWord" placeholder="Entre un mot">
      <button type="button">Envoyer</button>
 </form>
+
+
+<p>Historique :<p>
+<div class="historic"></div>
 
 <script>
 
@@ -23,15 +28,17 @@
     let form = document.querySelector(".wordForm")
     let putWord = document.querySelector(".putWord")
     let wordInput = document.querySelector(".setWord")
+    let historic = document.querySelector(".historic")
     const url = "http://127.0.0.1:5000/api/semantix"
-
+    let wordHistory = []
     form.addEventListener("click", async (e) =>{
         e.preventDefault();
+
 
         const word = wordInput.value.trim()
 
         if(!word){
-            alert("il faut un mot")
+
             return;
         }
 
@@ -53,10 +60,25 @@
                     }else{
                         helper.innerHTML = json.message
                         percent.innerHTML = json.similarity + "%"
+                        historic.innerHTML = json.similarity
                     }
+                    wordHistory.push({
+                        word: json.word,
+                        similarity: json.similarity
+                    })
+                    historic.innerHTML = ""
+                    let sortedHistory = wordHistory.sort((a, b) => b.similarity - a.similarity)
+                    sortedHistory.forEach(item =>{
+                        let historyItem = document.createElement('div');
+                        historyItem.className = 'historic-item';
+                        historyItem.innerHTML = `${item.word} : ${item.similarity}%`;
+                        historic.appendChild(historyItem);
+                    })
 
+                    wordInput.value = ""
                     console.log(json)
                     console.log(typeof json.similarity)
+                    console.log(wordHistory)
                 })
         }
         setWord()
