@@ -53,14 +53,15 @@
             return await fetch(url, param)
             .then(res => res.json())
                 .then(json => {
-                    putWord.innerHTML = json.word
                     if(json.similarity >= 1){
                         helper.innerHTML = json.message
+                        putWord.innerHTML = json.word + "Bravo tu as trouvé"
                         percent.innerHTML = json.similarity + "%"
                     }else{
                         helper.innerHTML = json.message
+                        putWord.innerHTML = ""
                         percent.innerHTML = json.similarity + "%"
-                        historic.innerHTML = json.similarity
+
                     }
                     wordHistory.push({
                         word: json.word,
